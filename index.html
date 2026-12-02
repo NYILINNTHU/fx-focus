@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- iOS Safari Web App Meta Tags for "Add to Home Screen" -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MMK FX +40%" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+
+  <title>MMK FX +40% | CBM Rate & Trend Forecast</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ios: {
+              bg: '#F2F2F7',
+              darkBg: '#000000',
+              card: '#FFFFFF',
+              darkCard: '#1C1C1E',
+              secondary: '#E5E5EA',
+              darkSecondary: '#2C2C2E',
+              blue: '#0A84FF',
+              green: '#30D158',
+              orange: '#FF9F0A',
+              red: '#FF453A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* iOS Safe Area & Smooth Scrolling */
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    .pt-safe {
+      padding-top: max(env(safe-area-inset-top), 12px);
+    }
+
+    .pb-safe {
+      padding-bottom: max(env(safe-area-inset-bottom), 20px);
+    }
+
+    /* Custom iOS Range Slider */
+    input[type="range"].ios-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].ios-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 1px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      border: 0.5px solid rgba(0,0,0,0.08);
+    }
+
+    /* Hide scrollbar for clean mobile look */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Bottom Sheet Spring Transition */
+    .sheet-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .sheet-panel {
+      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#F2F2F7] dark:bg-black text-slate-900 dark:text-white antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- Main Mobile App Shell -->
+  <div class="max-w-lg mx-auto min-h-screen flex flex-col relative pb-safe">
+
+    <!-- Sticky iOS Frosted Glass Navigation Header -->
+    <header class="sticky top-0 z-30 bg-[#F2F2F7]/85 dark:bg-black/85 backdrop-blur-xl border-b border-black/10 dark:border-white/10 pt-safe px-4 pb-3">
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-extrabold tracking-tight truncate">MMK FX</h1>
+            <span id="markupHeaderBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-blue-500/15 text-blue-600 dark:bg-blue-400/20 dark:text-blue-400">
+              +40.0%
+            </span>
+          </div>
+          <p id="rateDateSubtitle" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+            CBM Snapshot • 01 Dec 2026
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme" class="p-2 rounded-full bg-white dark:bg-[#1C1C1E] shadow-2xs border border-black/5 dark:border-white/10 text-slate-700 dark:text-slate-200 active:scale-95 transition">
+            <svg id="themeIconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Manual Rate Entry / Override Button -->
+          <button onclick="openOverrideModal('USD')" aria-label="Manual Rate Override" class="p-2 rounded-full bg-white dark:bg-[#1C1C1E] shadow-2xs border border-black/5 dark:border-white/10 text-slate-700 dark:text-slate-200 active:scale-95 transition" title="Log or Override Rate">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </button>
+
+          <!-- History Log Viewer Button -->
+          <button onclick="openHistoryModal()" aria-label="Rate History Log" class="p-2 rounded-full bg-white dark:bg-[#1C1C1E] shadow-2xs border border-black/5 dark:border-white/10 text-slate-700 dark:text-slate-200 active:scale-95 transition" title="History, Backfill & Export">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </button>
+
+          <!-- Add to Home Screen Help Button -->
+          <button onclick="openInstallModal()" aria-label="Install on iPhone" class="p-2 rounded-full bg-white dark:bg-[#1C1C1E] shadow-2xs border border-black/5 dark:border-white/10 text-slate-700 dark:text-slate-200 active:scale-95 transition" title="Add to iPhone Home Screen">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+          </button>
+
+          <!-- Sync Live CBM API Button (/api/latest & /api/currencies) -->
+          <button id="syncBtn" onclick="syncLiveCBM()" class="flex items-center gap-1 px-3 py-2 rounded-full bg-[#0A84FF] hover:bg-blue-600 active:scale-95 text-white text-xs font-semibold shadow-sm transition">
+            <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="syncBtnText">Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- iOS Segmented Control: Base Rate Source -->
+      <div class="bg-[#E3E3E8] dark:bg-[#1C1C1E] p-1 rounded-xl grid grid-cols-3 gap-1">
+        <button id="segMarket" onclick="setBaseSource('market')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all bg-white dark:bg-[#3A3A3C] text-slate-900 dark:text-white shadow-sm truncate">
+          Market (+40.0%)
+        </button>
+        <button id="segReference" onclick="setBaseSource('reference')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-400 truncate">
+          Ref (+40.0%)
+        </button>
+        <button id="segP2p" onclick="setBaseSource('p2p')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-400 truncate">
+          Binance P2P
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-4 pt-3 space-y-3.5">
+
+      <!-- Toast Notification Banner -->
+      <div id="toastBanner" class="hidden rounded-2xl px-3.5 py-2.5 text-xs font-medium flex items-center justify-between shadow-sm transition-all">
+        <span id="toastMessage">Status message</span>
+        <button onclick="hideToast()" class="ml-2 opacity-70 hover:opacity-100 font-bold">✕</button>
+      </div>
+
+      <!-- Dynamic +40% (+/- 2%) Markup Control Card -->
+      <section class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 shadow-sm border border-black/5 dark:border-white/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Markup Adjustment</span>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="currentMarkupDisplay" class="text-2xl font-extrabold text-blue-600 dark:text-[#0A84FF]">+40.0%</span>
+              <span id="bandDiffLabel" class="text-xs font-medium text-slate-500 dark:text-slate-400">(Base +40% Target)</span>
+            </div>
+          </div>
+
+          <!-- Unlock Full Range Toggle -->
+          <button id="unlockRangeBtn" onclick="toggleRangeMode()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 dark:bg-[#2C2C2E] text-slate-600 dark:text-slate-300 active:scale-95 transition">
+            Band: 38%–42%
+          </button>
+        </div>
+
+        <!-- Preset Pills: 38% (-2%), 40% (Base), 42% (+2%) -->
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setMarkup(38)" id="preset38" class="preset-pill py-2 px-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-slate-50 dark:bg-[#2C2C2E] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+            38.0% <span class="block text-[10px] font-normal opacity-75">Low (-2%)</span>
+          </button>
+          <button onclick="setMarkup(40)" id="preset40" class="preset-pill py-2 px-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-[#0A84FF] border-[#0A84FF] text-white shadow-sm">
+            40.0% <span class="block text-[10px] font-normal opacity-90">Target Base</span>
+          </button>
+          <button onclick="setMarkup(42)" id="preset42" class="preset-pill py-2 px-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-slate-50 dark:bg-[#2C2C2E] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+            42.0% <span class="block text-[10px] font-normal opacity-75">High (+2%)</span>
+          </button>
+        </div>
+
+        <!-- Fine-Tuning Slider -->
+        <div class="pt-0.5">
+          <input
+            id="markupSlider"
+            type="range"
+            min="38"
+            max="42"
+            step="0.1"
+            value="40"
+            oninput="handleSliderInput(this.value)"
+            class="ios-slider w-full bg-slate-200 dark:bg-[#3A3A3C]"
+          />
+          <div class="flex justify-between text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1">
+            <span id="sliderMinLabel">38.0% (-2%)</span>
+            <span id="sliderMidLabel">40.0%</span>
+            <span id="sliderMaxLabel">42.0% (+2%)</span>
+          </div>
+        </div>
+
+        <!-- Quick Stepper Buttons (-2%, -0.5%, +0.5%, +2%) -->
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="adjustMarkup(-2)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-[#2C2C2E] hover:bg-slate-200 dark:hover:bg-[#3A3A3C] text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition">
+            -2%
+          </button>
+          <button onclick="adjustMarkup(-0.5)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-[#2C2C2E] hover:bg-slate-200 dark:hover:bg-[#3A3A3C] text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition">
+            -0.5%
+          </button>
+          <button onclick="adjustMarkup(0.5)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-[#2C2C2E] hover:bg-slate-200 dark:hover:bg-[#3A3A3C] text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition">
+            +0.5%
+          </button>
+          <button onclick="adjustMarkup(2)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-[#2C2C2E] hover:bg-slate-200 dark:hover:bg-[#3A3A3C] text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition">
+            +2%
+          </button>
+        </div>
+      </section>
+
+      <!-- Compact SDR Reference Strip -->
+      <section class="bg-white/70 dark:bg-[#1C1C1E]/80 rounded-2xl px-3.5 py-2.5 border border-black/5 dark:border-white/10 flex items-center justify-between text-[11px]">
+        <div class="flex items-center gap-2">
+          <span class="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-bold">IMF SDR</span>
+          <span class="text-slate-600 dark:text-slate-300 font-medium">1 SDR = 1.3409 USD</span>
+        </div>
+        <div class="text-right font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+          <span id="sdrAdjustedDisplay">6,871.00</span> <span class="text-[10px] text-slate-400">MMK (+40%)</span>
+        </div>
+      </section>
+
+      <!-- Binance P2P USDT/MMK Interactive Strip -->
+      <section class="bg-white dark:bg-[#1C1C1E] rounded-2xl p-3.5 shadow-2xs border border-amber-500/20 dark:border-amber-400/20 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-[#FF9F0A] text-[10px] font-extrabold tracking-wide shrink-0">BINANCE P2P</span>
+            <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">USDT / MMK</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="p2pMarkupToggleBtn" onclick="toggleP2PMarkupMode()" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-100 dark:bg-[#2C2C2E] text-slate-600 dark:text-slate-300 active:scale-95 transition">
+              P2P Raw (0%)
+            </button>
+            <button onclick="openOverrideModal('USD')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 active:scale-95 transition">
+              Edit P2P
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 text-center tabular-nums">
+          <button id="p2pSideBuy" onclick="setP2PSide('buy')" class="py-1.5 px-2 rounded-xl border text-left transition active:scale-95 bg-emerald-500/10 border-emerald-500/40 text-emerald-700 dark:text-emerald-300">
+            <span class="block text-[9px] font-bold uppercase opacity-80">Buy USDT (Ask)</span>
+            <span id="p2pBuyValDisplay" class="text-xs font-extrabold">5,020.00 K</span>
+          </button>
+          <button id="p2pSideMid" onclick="setP2PSide('mid')" class="py-1.5 px-2 rounded-xl border text-left transition active:scale-95 bg-slate-50 dark:bg-[#2C2C2E] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+            <span class="block text-[9px] font-bold uppercase opacity-75">Mid Rate</span>
+            <span id="p2pMidValDisplay" class="text-xs font-extrabold">4,995.00 K</span>
+          </button>
+          <button id="p2pSideSell" onclick="setP2PSide('sell')" class="py-1.5 px-2 rounded-xl border text-left transition active:scale-95 bg-slate-50 dark:bg-[#2C2C2E] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+            <span class="block text-[9px] font-bold uppercase opacity-75">Sell USDT (Bid)</span>
+            <span id="p2pSellValDisplay" class="text-xs font-extrabold">4,970.00 K</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-0.5 tabular-nums">
+          <span>Active P2P Base: <strong id="p2pActiveBaseDisplay" class="text-slate-700 dark:text-slate-200">5,020.00 MMK</strong></span>
+          <span id="p2pVsCbmSpreadDisplay" class="font-semibold text-blue-600 dark:text-[#0A84FF]">vs CBM+40%: -104.00 K</span>
+        </div>
+      </section>
+
+      <!-- iOS Search Bar & Quick Filter -->
+      <div class="relative">
+        <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+        </div>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search currency (USD, THB, SGD, CNY, JPY...)"
+          oninput="renderCurrencyList()"
+          class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-[#E3E3E8]/80 dark:bg-[#1C1C1E] text-sm placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0A84FF] transition"
+        />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
+          <span class="w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-600 text-white text-xs flex items-center justify-center">✕</span>
+        </button>
+      </div>
+
+      <!-- Currency List Header -->
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Rates & 7D Trend (Tap to Forecast)
+        </span>
+        <span id="currencyCount" class="text-xs font-medium text-slate-400">
+          38 currencies
+        </span>
+      </div>
+
+      <!-- Currency Cards Container -->
+      <div id="currencyList" class="space-y-2.5 pb-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Footer Attribution -->
+      <footer class="text-center text-[11px] text-slate-400 dark:text-slate-500 pb-6 space-y-1">
+        <p>Source: Central Bank of Myanmar (<a href="https://forex.cbm.gov.mm/index.php/fxrate" target="_blank" rel="noopener noreferrer" class="underline">forex.cbm.gov.mm</a>)</p>
+        <p>API Endpoints: <code class="text-[10px]">/api/latest</code> • <code class="text-[10px]">/api/currencies</code> • <code class="text-[10px]">/api/history/dd-mm-yyyy</code></p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. iOS Bottom Sheet: Currency Converter, Trend Chart & 7-Day Forecast -->
+  <!-- ===================================================================== -->
+  <div id="converterBackdrop" onclick="closeConverter()" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs hidden opacity-0 sheet-backdrop"></div>
+  <div id="converterSheet" class="fixed inset-x-0 bottom-0 z-50 max-w-lg mx-auto max-h-[92vh] overflow-y-auto no-scrollbar bg-white dark:bg-[#1C1C1E] rounded-t-3xl shadow-2xl border-t border-black/10 dark:border-white/10 transform translate-y-full sheet-panel pb-safe">
+    <!-- Drag Handle -->
+    <div class="sticky top-0 z-10 bg-white/90 dark:bg-[#1C1C1E]/90 backdrop-blur-md pt-3 pb-2 px-5 flex flex-col items-center">
+      <div onclick="closeConverter()" class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mb-2 cursor-pointer"></div>
+      <div class="w-full flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="modalFlag" class="text-3xl">🇺🇸</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 id="modalCode" class="text-lg font-extrabold">USD</h2>
+              <span id="modalUnitBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#2C2C2E] text-slate-600 dark:text-slate-300">Per 1 USD</span>
+            </div>
+            <p id="modalName" class="text-xs text-slate-500 dark:text-slate-400">United States Dollar</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openOverrideFromSheet()" class="px-2.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#2C2C2E] text-[11px] font-semibold text-blue-600 dark:text-[#0A84FF] active:scale-95 transition">
+            Edit Rate
+          </button>
+          <button onclick="closeConverter()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#2C2C2E] flex items-center justify-center text-slate-500 font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-5 pt-1 pb-6 space-y-4">
+      <!-- Bidirectional Converter Inputs -->
+      <div class="space-y-2.5">
+        <div class="bg-[#F2F2F7] dark:bg-[#2C2C2E] rounded-2xl p-3.5 border border-transparent focus-within:border-[#0A84FF] transition">
+          <div class="flex justify-between items-center mb-1">
+            <label for="foreignInput" id="foreignInputLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Amount in USD</label>
+            <div class="flex gap-1.5">
+              <button onclick="setQuickForeignAmount(1)" class="px-2 py-0.5 rounded-md bg-white dark:bg-[#3A3A3C] text-[11px] font-semibold shadow-2xs">1</button>
+              <button onclick="setQuickForeignAmount(100)" class="px-2 py-0.5 rounded-md bg-white dark:bg-[#3A3A3C] text-[11px] font-semibold shadow-2xs">100</button>
+              <button onclick="setQuickForeignAmount(1000)" class="px-2 py-0.5 rounded-md bg-white dark:bg-[#3A3A3C] text-[11px] font-semibold shadow-2xs">1,000</button>
+            </div>
+          </div>
+          <input
+            id="foreignInput"
+            type="number"
+            inputmode="decimal"
+            step="any"
+            value="100"
+            oninput="convertFromForeign()"
+            class="w-full bg-transparent text-2xl font-extrabold focus:outline-none"
+          />
+        </div>
+
+        <div class="bg-blue-50/80 dark:bg-blue-950/35 rounded-2xl p-3.5 border border-blue-200/70 dark:border-blue-500/30 focus-within:border-[#0A84FF] transition">
+          <div class="flex justify-between items-center mb-1">
+            <label for="mmkInput" id="mmkInputLabel" class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#0A84FF]">MMK (+40.0% Adjusted)</label>
+            <button onclick="copyConvertedMMK()" class="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0A84FF] text-white text-[11px] font-semibold active:scale-95 transition">
+              <span>Copy Summary</span>
+            </button>
+          </div>
+          <input
+            id="mmkInput"
+            type="number"
+            inputmode="decimal"
+            step="any"
+            oninput="convertFromMMK()"
+            class="w-full bg-transparent text-2xl font-extrabold text-blue-700 dark:text-blue-300 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Interactive SVG Trend & 7-Day Forecast Chart Card -->
+      <div class="bg-[#F2F2F7] dark:bg-[#2C2C2E] rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+              Trend & 7-Day Forecast (+<span id="chartMarkupPct">40.0</span>%)
+            </h3>
+            <p id="chartSubtitle" class="text-[10px] text-slate-500 dark:text-slate-400">
+              Historical snapshots + 5-day SMA & projected band
+            </p>
+          </div>
+          <span id="forecastTrendPill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            +0.35% 7d
+          </span>
+        </div>
+
+        <!-- SVG Chart Container -->
+        <div id="forecastChartContainer" class="w-full overflow-hidden rounded-xl bg-white dark:bg-[#1C1C1E] p-2 border border-black/5 dark:border-white/5">
+          <!-- SVG injected dynamically -->
+        </div>
+
+        <!-- Chart Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400 px-0.5">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-[#0A84FF] inline-block rounded"></span> Adjusted Rate</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-[#FF9F0A] inline-block rounded border-b border-dashed"></span> 5-Day SMA</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-emerald-500/25 border border-emerald-500/50 inline-block rounded-xs"></span> 7D Forecast Band</span>
+        </div>
+
+        <!-- Forecast Metrics Grid (SMA-5 & Projected 7-Day Low / Mid / High) -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="bg-white dark:bg-[#1C1C1E] rounded-xl p-2.5 text-center border border-black/5 dark:border-white/5">
+            <span class="block text-[10px] font-semibold text-slate-400">7D Proj. Low</span>
+            <span id="projLowVal" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">5,032</span>
+          </div>
+          <div class="bg-white dark:bg-[#1C1C1E] rounded-xl p-2.5 text-center border border-black/5 dark:border-white/5">
+            <span class="block text-[10px] font-semibold text-slate-400">7D Proj. Mid</span>
+            <span id="projMidVal" class="text-xs font-extrabold text-blue-600 dark:text-[#0A84FF] tabular-nums">5,138</span>
+          </div>
+          <div class="bg-white dark:bg-[#1C1C1E] rounded-xl p-2.5 text-center border border-black/5 dark:border-white/5">
+            <span class="block text-[10px] font-semibold text-slate-400">7D Proj. High</span>
+            <span id="projHighVal" class="text-xs font-extrabold text-orange-600 dark:text-[#FF9F0A] tabular-nums">5,245</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Rate Breakdown Table -->
+      <div class="bg-[#F2F2F7] dark:bg-[#2C2C2E] rounded-2xl p-3.5 space-y-2 text-xs">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 dark:text-slate-400">Original CBM Base (<span id="modalSourceLabel">Market</span>)</span>
+          <span id="modalOrigRate" class="font-bold tabular-nums">3,660.00 MMK</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 dark:text-slate-400">5-Day Moving Average (Adjusted)</span>
+          <span id="modalSmaRate" class="font-bold text-amber-600 dark:text-[#FF9F0A] tabular-nums">5,115.60 MMK</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 dark:text-slate-400">Original Total (Without Markup)</span>
+          <span id="modalOrigTotal" class="font-semibold tabular-nums">366,000 MMK</span>
+        </div>
+        <div class="border-t border-black/5 dark:border-white/10 pt-2 flex justify-between items-center">
+          <span class="font-semibold text-slate-700 dark:text-slate-200">Today's ±2% Band (38% – 42%)</span>
+          <span id="modalBandRange" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">5,050.80 – 5,197.20</span>
+        </div>
+        <div class="flex justify-between items-center text-[11px] text-slate-500 dark:text-slate-400">
+          <span>Total MMK Band for Entered Amount</span>
+          <span id="modalTotalBandRange" class="font-semibold tabular-nums">505,080 – 519,720 MMK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. Manual Rate Entry / Override & API History Lookup Modal            -->
+  <!-- ===================================================================== -->
+  <div id="overrideBackdrop" onclick="closeOverrideModal()" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs hidden opacity-0 sheet-backdrop"></div>
+  <div id="overrideSheet" class="fixed inset-x-0 bottom-0 z-50 max-w-lg mx-auto bg-white dark:bg-[#1C1C1E] rounded-t-3xl shadow-2xl border-t border-black/10 dark:border-white/10 transform translate-y-full sheet-panel pb-safe">
+    <div class="flex justify-center pt-3 pb-1" onclick="closeOverrideModal()">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+    </div>
+    <div class="px-5 pt-2 pb-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">Log / Override CBM Rate</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Fetch <code class="text-[11px]">/api/history/dd-mm-yyyy</code> or save manual rate</p>
+        </div>
+        <button onclick="closeOverrideModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#2C2C2E] flex items-center justify-center text-slate-500 font-bold">✕</button>
+      </div>
+
+      <!-- Currency Selector -->
+      <div class="space-y-1">
+        <label for="overrideCurrencySelect" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Select Currency</label>
+        <select id="overrideCurrencySelect" onchange="populateOverrideFields()" class="w-full p-3 rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#0A84FF]">
+          <!-- Populated dynamically -->
+        </select>
+      </div>
+
+      <!-- Date Input + Fetch CBM History Button (DD-MM-YYYY) -->
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <label for="overrideDateInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Snapshot Date</label>
+          <span id="overrideDdMmYyyyPreview" class="text-[10px] font-bold text-blue-600 dark:text-[#0A84FF]">API: DD-MM-YYYY</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="overrideDateInput" type="date" onchange="updateOverrideDatePreview()" class="flex-1 p-3 rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0A84FF]" />
+          <button id="fetchHistoryDateBtn" onclick="fetchCBMHistoryForSelectedDate()" class="px-3.5 py-2 rounded-2xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 text-xs font-bold whitespace-nowrap active:scale-95 transition">
+            Fetch CBM Date
+          </button>
+        </div>
+      </div>
+
+      <!-- Market & Reference Rate Inputs -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1">
+          <label for="overrideMarketInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">CBM Market (MMK)</label>
+          <input id="overrideMarketInput" type="number" inputmode="decimal" step="0.01" class="w-full p-3 rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-[#0A84FF]" />
+        </div>
+        <div class="space-y-1">
+          <label for="overrideRefInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">CBM Reference (MMK)</label>
+          <input id="overrideRefInput" type="number" inputmode="decimal" step="0.01" class="w-full p-3 rounded-2xl bg-[#F2F2F7] dark:bg-[#2C2C2E] text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-[#0A84FF]" />
+        </div>
+      </div>
+
+      <!-- Binance P2P USDT/MMK Buy & Sell Inputs -->
+      <div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+        <div class="space-y-1">
+          <label for="overrideP2pBuyInput" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-[#FF9F0A]">Binance P2P Buy USDT</label>
+          <input id="overrideP2pBuyInput" type="number" inputmode="decimal" step="0.01" class="w-full p-2.5 rounded-xl bg-white dark:bg-[#1C1C1E] text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-[#FF9F0A]" />
+        </div>
+        <div class="space-y-1">
+          <label for="overrideP2pSellInput" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-[#FF9F0A]">Binance P2P Sell USDT</label>
+          <input id="overrideP2pSellInput" type="number" inputmode="decimal" step="0.01" class="w-full p-2.5 rounded-xl bg-white dark:bg-[#1C1C1E] text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-[#FF9F0A]" />
+        </div>
+      </div>
+
+      <!-- Proportional Cross-Rate Scaling Checkbox (shown when USD is selected) -->
+      <label id="scaleCrossRatesWrapper" class="flex items-start gap-2.5 p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-xs cursor-pointer">
+        <input id="scaleCrossRatesCheckbox" type="checkbox" checked class="mt-0.5 rounded text-[#0A84FF] focus:ring-0" />
+        <span class="text-slate-700 dark:text-slate-200">
+          <strong>Auto-scale all cross-rates</strong> proportionally with USD change (recommended when logging a new daily USD rate).
+        </span>
+      </label>
+
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="saveManualOverride()" class="flex-1 py-3 rounded-2xl bg-[#0A84FF] hover:bg-blue-600 text-white text-sm font-bold shadow-sm active:scale-98 transition">
+          Save & Update Trend
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. History Log, 7D Backfill & Export Modal                          -->
+  <!-- ===================================================================== -->
+  <div id="historyBackdrop" onclick="closeHistoryModal()" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs hidden opacity-0 sheet-backdrop"></div>
+  <div id="historySheet" class="fixed inset-x-0 bottom-0 z-50 max-w-lg mx-auto max-h-[88vh] flex flex-col bg-white dark:bg-[#1C1C1E] rounded-t-3xl shadow-2xl border-t border-black/10 dark:border-white/10 transform translate-y-full sheet-panel pb-safe">
+    <div class="pt-3 pb-2 px-5 border-b border-black/5 dark:border-white/10 shrink-0">
+      <div onclick="closeHistoryModal()" class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-2 cursor-pointer"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">Saved Rate History</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Local history + <code class="text-[11px]">/api/history/dd-mm-yyyy</code> backfill</p>
+        </div>
+        <button onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#2C2C2E] flex items-center justify-center text-slate-500 font-bold">✕</button>
+      </div>
+
+      <!-- Backfill + Export / Reset Actions -->
+      <div class="flex flex-wrap items-center gap-2 mt-3">
+        <button id="backfill7dBtn" onclick="backfillLast7DaysFromCBM()" class="py-2 px-3 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-700 dark:text-purple-300 text-xs font-bold active:scale-95 transition">
+          Backfill 7D API
+        </button>
+        <button onclick="exportHistoryCSV()" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold active:scale-95 transition">
+          Export CSV
+        </button>
+        <button onclick="copyHistoryJSON()" class="flex-1 py-2 px-3 rounded-xl bg-blue-500/15 text-blue-700 dark:text-blue-300 text-xs font-bold active:scale-95 transition">
+          Copy JSON
+        </button>
+        <button onclick="resetHistoryToSeed()" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-[#2C2C2E] text-slate-600 dark:text-slate-300 text-xs font-semibold active:scale-95 transition">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div id="historyListContainer" class="flex-1 overflow-y-auto px-5 py-3 space-y-2">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. iOS Safari "Add to Home Screen" Instruction Modal                  -->
+  <!-- ===================================================================== -->
+  <div id="installBackdrop" onclick="closeInstallModal()" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs hidden opacity-0 sheet-backdrop"></div>
+  <div id="installSheet" class="fixed inset-x-0 bottom-0 z-50 max-w-lg mx-auto bg-white dark:bg-[#1C1C1E] rounded-t-3xl shadow-2xl border-t border-black/10 dark:border-white/10 transform translate-y-full sheet-panel pb-safe">
+    <div class="flex justify-center pt-3 pb-1" onclick="closeInstallModal()">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+    </div>
+    <div class="px-6 pt-2 pb-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Add to iPhone Home Screen</h3>
+        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#2C2C2E] flex items-center justify-center text-slate-500 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        Install this FX calculator & forecast tracker on your iPhone so it opens full-screen like a native iOS app and keeps your saved rate history offline.
+      </p>
+      <div class="space-y-3 bg-[#F2F2F7] dark:bg-[#2C2C2E] p-4 rounded-2xl text-xs">
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-[#0A84FF] text-white font-bold flex items-center justify-center shrink-0">1</span>
+          <span>Tap the <strong>Share</strong> icon <span class="inline-block px-1.5 py-0.5 bg-white dark:bg-[#3A3A3C] rounded font-semibold">⎋</span> at the bottom of Safari.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-[#0A84FF] text-white font-bold flex items-center justify-center shrink-0">2</span>
+          <span>Scroll down and tap <strong>"Add to Home Screen"</strong>.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-[#0A84FF] text-white font-bold flex items-center justify-center shrink-0">3</span>
+          <span>Tap <strong>"Add"</strong> in the top-right corner to launch anytime.</span>
+        </div>
+      </div>
+      <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-[#0A84FF] text-white text-sm font-bold active:scale-98 transition">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- Hidden textarea fallback for clipboard copy in restricted iframes -->
+  <textarea id="clipboardFallback" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    /**
+     * Official Central Bank of Myanmar (CBM) Forex API Endpoints & Binance P2P C2C Endpoint
+     */
+    const CBM_API_ORIGIN = 'https://forex.cbm.gov.mm';
+    const BINANCE_P2P_SEARCH_URL = 'https://p2p.binance.com/bapi/c2c/v2/friendly/c2c/adv/search';
+
+    /**
+     * Exact 38-Currency CBM Exchange Rate Snapshot (as of 1st December 2026)
+     */
+    const CBM_BASE_SNAPSHOT = [
+      { code: 'USD', name: 'United States Dollar', flag: '🇺🇸', unit: 1, reference: 2100.00, market: 3660.00 },
+      { code: 'THB', name: 'Thai Baht', flag: '🇹🇭', unit: 1, reference: 62.03, market: 108.11 },
+      { code: 'SGD', name: 'Singapore Dollar', flag: '🇸🇬', unit: 1, reference: 1627.47, market: 2836.44 },
+      { code: 'CNY', name: 'Chinese Yuan', flag: '🇨🇳', unit: 1, reference: 315.54, market: 549.95 },
+      { code: 'EUR', name: 'Euro', flag: '🇪🇺', unit: 1, reference: 2291.94, market: 3994.52 },
+      { code: 'JPY', name: 'Japanese Yen', flag: '🇯🇵', unit: 100, reference: 1314.14, market: 2290.36 },
+      { code: 'GBP', name: 'Pound Sterling', flag: '🇬🇧', unit: 1, reference: 2745.33, market: 4784.72 },
+      { code: 'MYR', name: 'Malaysian Ringgit', flag: '🇲🇾', unit: 1, reference: 508.35, market: 885.98 },
+      { code: 'KRW', name: 'Korean Won', flag: '🇰🇷', unit: 100, reference: 158.32, market: 275.93 },
+      { code: 'AUD', name: 'Australian Dollar', flag: '🇦🇺', unit: 1, reference: 1396.50, market: 2433.90 },
+      { code: 'INR', name: 'Indian Rupee', flag: '🇮🇳', unit: 1, reference: 22.73, market: 39.61 },
+      { code: 'HKD', name: 'Hong Kong Dollar', flag: '🇭🇰', unit: 1, reference: 267.92, market: 466.94 },
+      { code: 'CHF', name: 'Swiss Franc', flag: '🇨🇭', unit: 1, reference: 2502.23, market: 4361.04 },
+      { code: 'CAD', name: 'Canadian Dollar', flag: '🇨🇦', unit: 1, reference: 1472.86, market: 2566.98 },
+      { code: 'NZD', name: 'New Zealand Dollar', flag: '🇳🇿', unit: 1, reference: 1142.09, market: 1990.49 },
+      { code: 'BDT', name: 'Bangladesh Taka', flag: '🇧🇩', unit: 1, reference: 16.71, market: 29.12 },
+      { code: 'BRL', name: 'Brazilian Real', flag: '🇧🇷', unit: 1, reference: 377.10, market: 657.24 },
+      { code: 'BND', name: 'Brunei Dollar', flag: '🇧🇳', unit: 1, reference: 1627.47, market: 2836.44 },
+      { code: 'KHR', name: 'Cambodian Riel', flag: '🇰🇭', unit: 100, reference: 51.47, market: 89.71 },
+      { code: 'CZK', name: 'Czech Koruna', flag: '🇨🇿', unit: 1, reference: 94.18, market: 164.14 },
+      { code: 'DKK', name: 'Danish Krone', flag: '🇩🇰', unit: 1, reference: 306.67, market: 534.49 },
+      { code: 'EGP', name: 'Egyptian Pound', flag: '🇪🇬', unit: 1, reference: 38.66, market: 67.37 },
+      { code: 'IDR', name: 'Indonesian Rupiah', flag: '🇮🇩', unit: 100, reference: 11.43, market: 19.93 },
+      { code: 'ILS', name: 'Israeli Shekel', flag: '🇮🇱', unit: 1, reference: 645.62, market: 1125.22 },
+      { code: 'KES', name: 'Kenya Shilling', flag: '🇰🇪', unit: 1, reference: 16.12, market: 28.10 },
+      { code: 'KWD', name: 'Kuwaiti Dinar', flag: '🇰🇼', unit: 1, reference: 6792.82, market: 11838.91 },
+      { code: 'LAK', name: 'Lao Kip', flag: '🇱🇦', unit: 100, reference: 9.30, market: 16.20 },
+      { code: 'NPR', name: 'Nepalese Rupee', flag: '🇳🇵', unit: 1, reference: 14.21, market: 24.76 },
+      { code: 'NOK', name: 'Norwegian Kroner', flag: '🇳🇴', unit: 1, reference: 214.53, market: 373.89 },
+      { code: 'PKR', name: 'Pakistani Rupee', flag: '🇵🇰', unit: 1, reference: 7.60, market: 13.25 },
+      { code: 'PHP', name: 'Philippines Peso', flag: '🇵🇭', unit: 1, reference: 32.95, market: 57.44 },
+      { code: 'RUB', name: 'Russian Rouble', flag: '🇷🇺', unit: 1, reference: 25.42, market: 44.30 },
+      { code: 'SAR', name: 'Saudi Arabian Riyal', flag: '🇸🇦', unit: 1, reference: 559.58, market: 975.27 },
+      { code: 'RSD', name: 'Serbian Dinar', flag: '🇷🇸', unit: 1, reference: 19.48, market: 33.96 },
+      { code: 'ZAR', name: 'South Africa Rand', flag: '🇿🇦', unit: 1, reference: 121.29, market: 211.39 },
+      { code: 'LKR', name: 'Sri Lankan Rupee', flag: '🇱🇰', unit: 1, reference: 6.31, market: 11.00 },
+      { code: 'SEK', name: 'Swedish Krona', flag: '🇸🇪', unit: 1, reference: 205.02, market: 357.32 },
+      { code: 'VND', name: 'Vietnamese Dong', flag: '🇻🇳', unit: 100, reference: 8.09, market: 14.10 }
+    ];
+
+    const STORAGE_KEY_HISTORY = 'cbm_fx_history_v2';
+    const STORAGE_KEY_FAVS = 'mmk_fx_favorites_v2';
+    const STORAGE_KEY_THEME = 'mmk_fx_theme_v2';
+    const STORAGE_KEY_CURRENCY_NAMES = 'mmk_fx_currency_names_v1';
+
+    // Realistic 7-day historical multipliers leading up to Dec 1, 2026 so charts & forecasts work immediately
+    const SEED_TRAJECTORY = [
+      { date: '2026-11-25', factor: 0.9912, source: 'CBM Seed' },
+      { date: '2026-11-26', factor: 0.9935, source: 'CBM Seed' },
+      { date: '2026-11-27', factor: 0.9928, source: 'CBM Seed' },
+      { date: '2026-11-28', factor: 0.9958, source: 'CBM Seed' },
+      { date: '2026-11-29', factor: 0.9972, source: 'CBM Seed' },
+      { date: '2026-11-30', factor: 0.9989, source: 'CBM Seed' },
+      { date: '2026-12-01', factor: 1.0000, source: 'CBM Official' }
+    ];
+
+    // Global App State
+    let state = {
+      rates: [],
+      history: [], // Array of { date: 'YYYY-MM-DD', source: string, p2pBuy?: number, p2pSell?: number, rates: { USD: { market, reference }, ... } }
+      baseSource: 'market', // 'market' | 'reference' | 'p2p'
+      p2pSide: 'buy', // 'buy' | 'mid' | 'sell'
+      p2pApplyMarkup: false, // false = 0% Raw P2P cross-rates, true = apply user's +40% markup slider
+      p2pBuy: 5020.00,
+      p2pSell: 4970.00,
+      markupPercent: 40.0,
+      fullRangeUnlocked: false,
+      favorites: JSON.parse(localStorage.getItem(STORAGE_KEY_FAVS) || '["USD", "CNY", "THB", "SGD", "EUR", "JPY"]'),
+      currencyNames: JSON.parse(localStorage.getItem(STORAGE_KEY_CURRENCY_NAMES) || '{}'),
+      selectedCurrencyCode: 'USD'
+    };
+
+    /**
+     * Helper: Convert YYYY-MM-DD to DD-MM-YYYY for CBM /api/history/dd-mm-yyyy
+     */
+    function isoToDdMmYyyy(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}-${m}-${y}`;
+    }
+
+    /**
+     * Helper: Parse CBM rate string (handles comma-formatted numbers like "2,100.00")
+     */
+    function parseCBMRateString(raw) {
+      if (raw === null || raw === undefined) return NaN;
+      const cleaned = String(raw).replace(/,/g, '').trim();
+      const val = parseFloat(cleaned);
+      return isFinite(val) && val > 0 ? val : NaN;
+    }
+
+    /**
+     * Helper: Fetch JSON from CBM Forex API with CORS proxy fallback
+     */
+    async function fetchCBMJson(endpointPath, timeoutMs = 5000) {
+      const targetUrl = `${CBM_API_ORIGIN}${endpointPath}`;
+      const urls = [
+        targetUrl,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+      ];
+
+      for (const url of urls) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          const resp = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!resp.ok) continue;
+          const json = await resp.json();
+          if (json && typeof json === 'object') {
+            return json;
+          }
+        } catch (e) {
+          // Try next endpoint
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Fetch Binance P2P USDT/MMK public advertisements (BUY & SELL) via direct POST or CORS proxy fallback
+     */
+    async function fetchBinanceP2PRates(timeoutMs = 5500) {
+      const fetchSide = async (tradeType) => {
+        const payload = JSON.stringify({
+          fiat: 'MMK',
+          page: 1,
+          rows: 5,
+          tradeType,
+          asset: 'USDT',
+          countries: [],
+          proMerchantAds: false,
+          shieldMerchantAds: false,
+          filterType: 'all',
+          periods: [],
+          additionalKycVerifyFilter: 0,
+          publisherType: null,
+          payTypes: [],
+          classifies: ['mass', 'profession', 'fiat_trade']
+        });
+
+        const urls = [
+          BINANCE_P2P_SEARCH_URL,
+          'https://corsproxy.io/?' + encodeURIComponent(BINANCE_P2P_SEARCH_URL)
+        ];
+
+        for (const url of urls) {
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            const resp = await fetch(url, {
+              method: 'POST',
+              signal: controller.signal,
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: payload
+            });
+            clearTimeout(timer);
+            if (!resp.ok) continue;
+            const json = await resp.json();
+            const ads = json && Array.isArray(json.data) ? json.data : [];
+            const prices = ads
+              .map(ad => ad && ad.adv ? parseFloat(ad.adv.price) : NaN)
+              .filter(p => isFinite(p) && p > 0);
+
+            if (prices.length > 0) {
+              // Average top-3 ads for stable representative P2P rate
+              const top = prices.slice(0, 3);
+              const avg = top.reduce((a, b) => a + b, 0) / top.length;
+              return Number(avg.toFixed(2));
+            }
+          } catch (e) {
+            // Try next URL
+          }
+        }
+        return null;
+      };
+
+      const [buyPrice, sellPrice] = await Promise.all([
+        fetchSide('BUY'),
+        fetchSide('SELL')
+      ]);
+
+      if (buyPrice || sellPrice) {
+        return {
+          p2pBuy: buyPrice || sellPrice,
+          p2pSell: sellPrice || buyPrice
+        };
+      }
+      return null;
+    }
+
+    /**
+     * Build initial 7-day seed history from CBM_BASE_SNAPSHOT + Binance P2P trajectory
+     */
+    function createSeedHistory() {
+      return SEED_TRAJECTORY.map(point => {
+        const snapshotRates = {};
+        CBM_BASE_SNAPSHOT.forEach(item => {
+          snapshotRates[item.code] = {
+            market: Number((item.market * point.factor).toFixed(2)),
+            reference: item.code === 'USD'
+              ? 2100.00 // CBM USD reference rate stays pegged at 2100.00
+              : Number((item.reference * point.factor).toFixed(2))
+          };
+        });
+        return {
+          date: point.date,
+          source: point.source,
+          p2pBuy: Number((5020.00 * point.factor).toFixed(2)),
+          p2pSell: Number((4970.00 * point.factor).toFixed(2)),
+          rates: snapshotRates
+        };
+      });
+    }
+
+    /**
+     * Load history from localStorage (or initialize with seed data) and sync current active rates
+     */
+    function initHistoryAndRates() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.history = parsed;
+          } else {
+            state.history = createSeedHistory();
+            saveHistoryToStorage();
+          }
+        } else {
+          state.history = createSeedHistory();
+          saveHistoryToStorage();
+        }
+      } catch (e) {
+        state.history = createSeedHistory();
+      }
+
+      syncCurrentRatesFromLatestHistory();
+    }
+
+    function saveHistoryToStorage() {
+      state.history.sort((a, b) => a.date.localeCompare(b.date));
+      if (state.history.length > 90) {
+        state.history = state.history.slice(state.history.length - 90);
+      }
+      localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(state.history));
+    }
+
+    function syncCurrentRatesFromLatestHistory() {
+      const latest = state.history[state.history.length - 1];
+      if (latest) {
+        if (isFinite(latest.p2pBuy) && latest.p2pBuy > 0) state.p2pBuy = latest.p2pBuy;
+        if (isFinite(latest.p2pSell) && latest.p2pSell > 0) state.p2pSell = latest.p2pSell;
+      }
+
+      state.rates = CBM_BASE_SNAPSHOT.map(item => {
+        const histEntry = latest && latest.rates && latest.rates[item.code];
+        const customName = state.currencyNames[item.code];
+        return {
+          ...item,
+          name: (customName && String(customName).trim()) ? String(customName).trim() : item.name,
+          market: histEntry ? histEntry.market : item.market,
+          reference: histEntry ? histEntry.reference : item.reference
+        };
+      });
+
+      if (latest) {
+        const d = new Date(latest.date + 'T00:00:00');
+        const formattedDate = isNaN(d.getTime())
+          ? latest.date
+          : d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        document.getElementById('rateDateSubtitle').textContent = `${latest.source} • ${formattedDate}`;
+      }
+      updateP2PStripUI();
+    }
+
+    /**
+     * Compute active Binance P2P USDT/MMK rate based on selected side (buy/mid/sell)
+     */
+    function getSelectedP2PUsdtRate(p2pBuy = state.p2pBuy, p2pSell = state.p2pSell) {
+      if (state.p2pSide === 'sell') return p2pSell;
+      if (state.p2pSide === 'mid') return (p2pBuy + p2pSell) / 2;
+      return p2pBuy;
+    }
+
+    /**
+     * Compute base MMK rate for a currency under active source ('market' | 'reference' | 'p2p')
+     * For 'p2p': USDT_MMK_P2P / (USD_CBM / Currency_CBM)
+     */
+    function getBaseRateForCurrency(code, snapshotRatesMap = null, p2pBuy = state.p2pBuy, p2pSell = state.p2pSell) {
+      const fallbackItem = state.rates.find(r => r.code === code) || state.rates[0];
+      const entry = snapshotRatesMap && snapshotRatesMap[code] ? snapshotRatesMap[code] : fallbackItem;
+
+      if (state.baseSource === 'reference') {
+        return entry.reference;
+      }
+      if (state.baseSource === 'p2p') {
+        const usdEntry = (snapshotRatesMap && snapshotRatesMap.USD)
+          ? snapshotRatesMap.USD
+          : (state.rates.find(r => r.code === 'USD') || { market: 3660, reference: 2100 });
+        const usdRef = usdEntry.market || usdEntry.reference || 3660;
+        const currRef = entry.market || entry.reference || fallbackItem.market;
+        const p2pUsdt = getSelectedP2PUsdtRate(p2pBuy, p2pSell);
+        return code === 'USD' ? p2pUsdt : p2pUsdt * (currRef / usdRef);
+      }
+      return entry.market;
+    }
+
+    function getEffectiveMarkupForActiveSource() {
+      if (state.baseSource === 'p2p' && !state.p2pApplyMarkup) {
+        return 0;
+      }
+      return state.markupPercent;
+    }
+
+    function setP2PSide(side) {
+      state.p2pSide = side;
+      updateP2PStripUI();
+      updateSDRDisplay();
+      renderCurrencyList();
+      if (!document.getElementById('converterSheet').classList.contains('translate-y-full')) {
+        updateConverterModalDisplay(true);
+      }
+    }
+
+    function toggleP2PMarkupMode() {
+      state.p2pApplyMarkup = !state.p2pApplyMarkup;
+      updateP2PStripUI();
+      updateMarkupUI();
+      updateSDRDisplay();
+      renderCurrencyList();
+      if (!document.getElementById('converterSheet').classList.contains('translate-y-full')) {
+        updateConverterModalDisplay(true);
+      }
+    }
+
+    function updateP2PStripUI() {
+      const mid = (state.p2pBuy + state.p2pSell) / 2;
+      const activeP2p = getSelectedP2PUsdtRate();
+      document.getElementById('p2pBuyValDisplay').textContent = `${formatMMK(state.p2pBuy)} K`;
+      document.getElementById('p2pMidValDisplay').textContent = `${formatMMK(mid)} K`;
+      document.getElementById('p2pSellValDisplay').textContent = `${formatMMK(state.p2pSell)} K`;
+      document.getElementById('p2pActiveBaseDisplay').textContent = `${formatMMK(activeP2p)} MMK`;
+
+      const usd = state.rates.find(r => r.code === 'USD') || { market: 3660 };
+      const cbmPlus40 = applyMarkup(usd.market, state.markupPercent);
+      const effectiveP2pUsd = applyMarkup(activeP2p, getEffectiveMarkupForActiveSource());
+      const diff = effectiveP2pUsd - cbmPlus40;
+      const sign = diff >= 0 ? '+' : '';
+      document.getElementById('p2pVsCbmSpreadDisplay').textContent = `vs CBM+${state.markupPercent.toFixed(0)}%: ${sign}${formatMMK(diff, 0)} K`;
+
+      const toggleBtn = document.getElementById('p2pMarkupToggleBtn');
+      if (state.p2pApplyMarkup) {
+        toggleBtn.textContent = `P2P +${state.markupPercent.toFixed(1)}%`;
+        toggleBtn.className = 'px-2 py-1 rounded-lg text-[10px] font-bold bg-blue-500/15 text-blue-600 dark:text-[#0A84FF] active:scale-95 transition';
+      } else {
+        toggleBtn.textContent = 'P2P Raw (0%)';
+        toggleBtn.className = 'px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-100 dark:bg-[#2C2C2E] text-slate-600 dark:text-slate-300 active:scale-95 transition';
+      }
+
+      const activeBtnClass = 'py-1.5 px-2 rounded-xl border text-left transition active:scale-95 bg-amber-500/15 border-amber-500/50 text-amber-800 dark:text-amber-300 shadow-2xs';
+      const inactiveBtnClass = 'py-1.5 px-2 rounded-xl border text-left transition active:scale-95 bg-slate-50 dark:bg-[#2C2C2E] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200';
+      document.getElementById('p2pSideBuy').className = state.p2pSide === 'buy' ? activeBtnClass : inactiveBtnClass;
+      document.getElementById('p2pSideMid').className = state.p2pSide === 'mid' ? activeBtnClass : inactiveBtnClass;
+      document.getElementById('p2pSideSell').className = state.p2pSide === 'sell' ? activeBtnClass : inactiveBtnClass;
+    }
+
+    /**
+     * Convert a CBM API `rates` map ({ [code]: rateString }) into our { market, reference } snapshot structure
+     */
+    function buildSnapshotRatesFromApiMap(apiRates, fallbackRatesList) {
+      const currentUsd = fallbackRatesList.find(r => r.code === 'USD') || { reference: 2100, market: 3660 };
+      const marketRatio = currentUsd.reference > 0 ? currentUsd.market / currentUsd.reference : (3660 / 2100);
+
+      const snapshotRates = {};
+      fallbackRatesList.forEach(item => {
+        let ref = item.reference;
+        let mkt = item.market;
+
+        const rawVal = apiRates && Object.prototype.hasOwnProperty.call(apiRates, item.code)
+          ? apiRates[item.code]
+          : null;
+
+        const parsedRef = parseCBMRateString(rawVal);
+        if (!isNaN(parsedRef)) {
+          ref = Number(parsedRef.toFixed(2));
+          mkt = Number((parsedRef * marketRatio).toFixed(2));
+        }
+
+        snapshotRates[item.code] = { market: mkt, reference: ref };
+      });
+
+      return snapshotRates;
+    }
+
+    /**
+     * Trend & 7-Day Forecast Analytics Engine
+     */
+    function getCurrencyAnalytics(code) {
+      const currentBase = getBaseRateForCurrency(code);
+      const effMarkup = getEffectiveMarkupForActiveSource();
+      const currentAdj = applyMarkup(currentBase, effMarkup);
+
+      const series = state.history.map(h => {
+        const baseVal = getBaseRateForCurrency(code, h.rates, h.p2pBuy || state.p2pBuy, h.p2pSell || state.p2pSell);
+        return {
+          date: h.date,
+          base: baseVal,
+          adjusted: applyMarkup(baseVal, effMarkup)
+        };
+      });
+
+      const n = series.length;
+      const latestVal = n > 0 ? series[n - 1].adjusted : currentAdj;
+      const lookbackIdx = Math.max(0, n - 7);
+      const pastVal = n > 0 ? series[lookbackIdx].adjusted : currentAdj;
+      const pctChange7d = pastVal > 0 ? ((latestVal - pastVal) / pastVal) * 100 : 0;
+
+      const smaWindow = series.slice(-5);
+      const sma5 = smaWindow.length > 0
+        ? smaWindow.reduce((sum, pt) => sum + pt.adjusted, 0) / smaWindow.length
+        : currentAdj;
+
+      let dailyReturns = [];
+      for (let i = 1; i < series.length; i++) {
+        if (series[i - 1].adjusted > 0) {
+          dailyReturns.push((series[i].adjusted - series[i - 1].adjusted) / series[i - 1].adjusted);
+        }
+      }
+
+      const avgDailyDrift = dailyReturns.length > 0
+        ? dailyReturns.reduce((a, b) => a + b, 0) / dailyReturns.length
+        : 0;
+
+      const variance = dailyReturns.length > 1
+        ? dailyReturns.reduce((sum, r) => sum + Math.pow(r - avgDailyDrift, 2), 0) / (dailyReturns.length - 1)
+        : 0;
+      const dailyVol = Math.sqrt(variance);
+
+      const clampedDrift = Math.max(-0.004, Math.min(0.004, avgDailyDrift * 0.5));
+      const projMid = currentAdj * Math.pow(1 + clampedDrift, 7);
+
+      const projLow = applyMarkup(currentBase, effMarkup - 2) * (1 - Math.min(0.02, Math.sqrt(7) * dailyVol * 0.5));
+      const projHigh = applyMarkup(currentBase, effMarkup + 2) * (1 + Math.min(0.02, Math.sqrt(7) * dailyVol * 0.5));
+
+      return {
+        series,
+        pctChange7d,
+        sma5,
+        projLow,
+        projMid,
+        projHigh
+      };
+    }
+
+    /**
+     * Build compact inline SVG sparkline for currency cards
+     */
+    function buildCardSparklineSVG(series, pctChange) {
+      if (!series || series.length < 2) return '';
+      const pts = series.slice(-7).map(s => s.adjusted);
+      const min = Math.min(...pts);
+      const max = Math.max(...pts);
+      const range = max - min || 1;
+      const w = 54;
+      const h = 18;
+      const pad = 2;
+
+      const coords = pts.map((v, i) => {
+        const x = pad + (i / (pts.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / range) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      const strokeColor = pctChange > 0.05 ? '#FF9F0A' : pctChange < -0.05 ? '#30D158' : '#0A84FF';
+
+      return `
+        <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="overflow-visible">
+          <polyline fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+        </svg>
+      `;
+    }
+
+    /**
+     * Build detailed interactive SVG Trend + 5-Day SMA + 7-Day Forecast Band Chart
+     */
+    function renderDetailForecastSVG(analytics) {
+      const container = document.getElementById('forecastChartContainer');
+      const hist = analytics.series.slice(-10);
+      if (hist.length === 0) return;
+
+      const lastHist = hist[hist.length - 1];
+      const allValues = [
+        ...hist.map(d => d.adjusted),
+        analytics.sma5,
+        analytics.projLow,
+        analytics.projMid,
+        analytics.projHigh
+      ];
+
+      const minVal = Math.min(...allValues) * 0.996;
+      const maxVal = Math.max(...allValues) * 1.004;
+      const span = maxVal - minVal || 1;
+
+      const W = 340;
+      const H = 148;
+      const padL = 8;
+      const padR = 46;
+      const padT = 14;
+      const padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const histW = plotW * 0.68;
+      const foreW = plotW * 0.32;
+
+      const getY = (val) => padT + plotH - ((val - minVal) / span) * plotH;
+      const getHistX = (idx) => hist.length === 1
+        ? padL + histW
+        : padL + (idx / (hist.length - 1)) * histW;
+
+      const todayX = padL + histW;
+      const todayY = getY(lastHist.adjusted);
+      const foreEndX = padL + plotW;
+
+      const projMidY = getY(analytics.projMid);
+      const projHighY = getY(analytics.projHigh);
+      const projLowY = getY(analytics.projLow);
+
+      const histPoints = hist.map((d, i) => `${getHistX(i).toFixed(1)},${getY(d.adjusted).toFixed(1)}`).join(' ');
+
+      const smaPoints = hist.map((d, i) => {
+        const sub = hist.slice(Math.max(0, i - 4), i + 1);
+        const avg = sub.reduce((s, x) => s + x.adjusted, 0) / sub.length;
+        return `${getHistX(i).toFixed(1)},${getY(avg).toFixed(1)}`;
+      }).join(' ');
+
+      const conePolygon = `${todayX.toFixed(1)},${todayY.toFixed(1)} ${foreEndX.toFixed(1)},${projHighY.toFixed(1)} ${foreEndX.toFixed(1)},${projLowY.toFixed(1)}`;
+
+      const firstDateLabel = hist[0].date.slice(5);
+      const todayDateLabel = lastHist.date.slice(5);
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-36 select-none">
+          <defs>
+            <linearGradient id="foreGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#30D158" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#30D158" stop-opacity="0.06" />
+            </linearGradient>
+          </defs>
+
+          <!-- Horizontal Reference Grid Lines -->
+          <line x1="${padL}" y1="${padT}" x2="${foreEndX}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="2,2" />
+          <line x1="${padL}" y1="${padT + plotH / 2}" x2="${foreEndX}" y2="${padT + plotH / 2}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="2,2" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${foreEndX}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.08" />
+
+          <!-- Today Divider Line -->
+          <line x1="${todayX.toFixed(1)}" y1="${padT}" x2="${todayX.toFixed(1)}" y2="${padT + plotH}" stroke="#0A84FF" stroke-opacity="0.35" stroke-dasharray="3,3" />
+
+          <!-- Shaded 7-Day Forecast Cone -->
+          <polygon points="${conePolygon}" fill="url(#foreGrad)" stroke="#30D158" stroke-opacity="0.45" stroke-width="1" />
+
+          <!-- Projected Mid Dashed Line -->
+          <line x1="${todayX.toFixed(1)}" y1="${todayY.toFixed(1)}" x2="${foreEndX.toFixed(1)}" y2="${projMidY.toFixed(1)}" stroke="#30D158" stroke-width="2" stroke-dasharray="4,3" />
+
+          <!-- 5-Day SMA Line -->
+          <polyline fill="none" stroke="#FF9F0A" stroke-width="1.6" stroke-dasharray="3,2" points="${smaPoints}" />
+
+          <!-- Historical Adjusted Rate Line -->
+          <polyline fill="none" stroke="#0A84FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${histPoints}" />
+
+          <!-- Historical Data Dots -->
+          ${hist.map((d, i) => `
+            <circle cx="${getHistX(i).toFixed(1)}" cy="${getY(d.adjusted).toFixed(1)}" r="${i === hist.length - 1 ? 4 : 2.3}" fill="#0A84FF" />
+          `).join('')}
+
+          <!-- Forecast +7d End Dots -->
+          <circle cx="${foreEndX.toFixed(1)}" cy="${projHighY.toFixed(1)}" r="2.8" fill="#FF9F0A" />
+          <circle cx="${foreEndX.toFixed(1)}" cy="${projMidY.toFixed(1)}" r="3.2" fill="#30D158" />
+          <circle cx="${foreEndX.toFixed(1)}" cy="${projLowY.toFixed(1)}" r="2.8" fill="#30D158" />
+
+          <!-- Right Axis Labels for +7d Forecast -->
+          <text x="${foreEndX + 4}" y="${projHighY + 3}" font-size="8.5" font-weight="700" fill="#FF9F0A">${formatCompact(analytics.projHigh)}</text>
+          <text x="${foreEndX + 4}" y="${projMidY + 3}" font-size="8.5" font-weight="700" fill="#30D158">${formatCompact(analytics.projMid)}</text>
+          <text x="${foreEndX + 4}" y="${projLowY + 3}" font-size="8.5" font-weight="700" fill="#30D158">${formatCompact(analytics.projLow)}</text>
+
+          <!-- Bottom Date Axis Labels -->
+          <text x="${padL}" y="${H - 5}" font-size="9" fill="currentColor" fill-opacity="0.5">${firstDateLabel}</text>
+          <text x="${todayX.toFixed(1)}" y="${H - 5}" font-size="9" font-weight="700" text-anchor="middle" fill="#0A84FF">${todayDateLabel}</text>
+          <text x="${foreEndX.toFixed(1)}" y="${H - 5}" font-size="9" font-weight="700" text-anchor="end" fill="#30D158">+7d Proj</text>
+        </svg>
+      `;
+    }
+
+    function formatCompact(val) {
+      if (val >= 1000) return Math.round(val).toLocaleString('en-US');
+      return val.toFixed(1);
+    }
+
+    function formatMMK(value, decimals = 2) {
+      if (isNaN(value) || value === null) return '0.00';
+      return Number(value).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function applyMarkup(baseRate, pct) {
+      return baseRate * (1 + pct / 100);
+    }
+
+    // Toggle Dark / Light Mode
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEY_THEME);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    // Switch between Market Trading Rate, Reference Rate, and Binance P2P
+    function setBaseSource(source) {
+      state.baseSource = source;
+      const segMarket = document.getElementById('segMarket');
+      const segReference = document.getElementById('segReference');
+      const segP2p = document.getElementById('segP2p');
+
+      const activeCls = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all bg-white dark:bg-[#3A3A3C] text-slate-900 dark:text-white shadow-sm truncate';
+      const inactiveCls = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-400 truncate';
+
+      segMarket.className = source === 'market' ? activeCls : inactiveCls;
+      segReference.className = source === 'reference' ? activeCls : inactiveCls;
+      segP2p.className = source === 'p2p' ? activeCls : inactiveCls;
+
+      updateMarkupUI();
+      updateSDRDisplay();
+      renderCurrencyList();
+      if (!document.getElementById('converterSheet').classList.contains('translate-y-full')) {
+        updateConverterModalDisplay(true);
+      }
+    }
+
+    function updateSDRDisplay() {
+      const usdBase = getBaseRateForCurrency('USD');
+      const sdrBaseMMK = 1.3409 * usdBase;
+      const sdrAdjMMK = applyMarkup(sdrBaseMMK, getEffectiveMarkupForActiveSource());
+      document.getElementById('sdrAdjustedDisplay').textContent = formatMMK(sdrAdjMMK, 2);
+    }
+
+    function setMarkup(val) {
+      const min = state.fullRangeUnlocked ? 0 : 38;
+      const max = state.fullRangeUnlocked ? 100 : 42;
+      const clamped = Math.min(max, Math.max(min, Number(val)));
+      state.markupPercent = Math.round(clamped * 10) / 10;
+
+      document.getElementById('markupSlider').value = state.markupPercent;
+      updateMarkupUI();
+      updateP2PStripUI();
+      updateSDRDisplay();
+      renderCurrencyList();
+
+      if (!document.getElementById('converterSheet').classList.contains('translate-y-full')) {
+        updateConverterModalDisplay(true);
+      }
+    }
+
+    function handleSliderInput(val) {
+      setMarkup(parseFloat(val));
+    }
+
+    function adjustMarkup(delta) {
+      setMarkup(state.markupPercent + delta);
+    }
+
+    function toggleRangeMode() {
+      state.fullRangeUnlocked = !state.fullRangeUnlocked;
+      const slider = document.getElementById('markupSlider');
+      const btn = document.getElementById('unlockRangeBtn');
+      const minLbl = document.getElementById('sliderMinLabel');
+      const midLbl = document.getElementById('sliderMidLabel');
+      const maxLbl = document.getElementById('sliderMaxLabel');
+
+      if (state.fullRangeUnlocked) {
+        slider.min = 0;
+        slider.max = 100;
+        slider.step = 0.5;
+        btn.textContent = 'Full: 0%–100%';
+        btn.classList.add('bg-blue-100', 'text-blue-700', 'dark:bg-blue-900/40', 'dark:text-blue-300');
+        minLbl.textContent = '0%';
+        midLbl.textContent = '40% (Base)';
+        maxLbl.textContent = '100%';
+      } else {
+        slider.min = 38;
+        slider.max = 42;
+        slider.step = 0.1;
+        btn.textContent = 'Band: 38%–42%';
+        btn.classList.remove('bg-blue-100', 'text-blue-700', 'dark:bg-blue-900/40', 'dark:text-blue-300');
+        minLbl.textContent = '38.0% (-2%)';
+        midLbl.textContent = '40.0%';
+        maxLbl.textContent = '42.0% (+2%)';
+        if (state.markupPercent < 38 || state.markupPercent > 42) {
+          state.markupPercent = 40.0;
+        }
+      }
+      slider.value = state.markupPercent;
+      updateMarkupUI();
+      updateSDRDisplay();
+      renderCurrencyList();
+    }
+
+    function updateMarkupUI() {
+      const pct = state.markupPercent;
+      const effPct = getEffectiveMarkupForActiveSource();
+      const formatted = `+${pct.toFixed(1)}%`;
+      const effFormatted = `+${effPct.toFixed(1)}%`;
+
+      document.getElementById('currentMarkupDisplay').textContent = formatted;
+      document.getElementById('markupHeaderBadge').textContent = state.baseSource === 'p2p'
+        ? (state.p2pApplyMarkup ? `P2P ${effFormatted}` : 'P2P Raw')
+        : formatted;
+
+      document.getElementById('segMarket').textContent = `Market (${formatted})`;
+      document.getElementById('segReference').textContent = `Ref (${formatted})`;
+      document.getElementById('segP2p').textContent = state.p2pApplyMarkup ? `P2P (${effFormatted})` : 'Binance P2P';
+
+      const diff = pct - 40.0;
+      const diffEl = document.getElementById('bandDiffLabel');
+      if (Math.abs(diff) < 0.05) {
+        diffEl.textContent = '(Base +40% Target)';
+        diffEl.className = 'text-xs font-medium text-slate-500 dark:text-slate-400';
+      } else if (diff > 0) {
+        diffEl.textContent = `(+${diff.toFixed(1)}% above base)`;
+        diffEl.className = 'text-xs font-semibold text-orange-600 dark:text-[#FF9F0A]';
+      } else {
+        diffEl.textContent = `(${diff.toFixed(1)}% below base)`;
+        diffEl.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+      }
+
+      [38, 40, 42].forEach(preset => {
+        const el = document.getElementById(`preset${preset}`);
+        if (Math.abs(pct - preset) < 0.05) {
+          el.className = 'preset-pill py-2 px-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-[#0A84FF] border-[#0A84FF] text-white shadow-sm';
+        } else {
+          el.className = 'preset-pill py-2 px-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-slate-50 dark:bg-[#2C2C2E] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200';
+        }
+      });
+    }
+
+    function toggleFavorite(event, code) {
+      event.stopPropagation();
+      const idx = state.favorites.indexOf(code);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+      } else {
+        state.favorites.unshift(code);
+      }
+      localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify(state.favorites));
+      renderCurrencyList();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderCurrencyList();
+    }
+
+    /**
+     * Render all filtered & sorted currency cards with sparklines & 7-day trend badges
+     */
+    function renderCurrencyList() {
+      const container = document.getElementById('currencyList');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', query.length === 0);
+
+      let filtered = state.rates.filter(item =>
+        item.code.toLowerCase().includes(query) ||
+        item.name.toLowerCase().includes(query)
+      );
+
+      filtered.sort((a, b) => {
+        const favA = state.favorites.indexOf(a.code);
+        const favB = state.favorites.indexOf(b.code);
+        if (favA !== -1 && favB !== -1) return favA - favB;
+        if (favA !== -1) return -1;
+        if (favB !== -1) return 1;
+        return 0;
+      });
+
+      document.getElementById('currencyCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'currency' : 'currencies'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-[#1C1C1E] rounded-3xl p-8 text-center border border-black/5 dark:border-white/10">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No currencies matched "${query}"</p>
+            <button onclick="clearSearch()" class="mt-3 px-4 py-2 rounded-full bg-[#0A84FF] text-white text-xs font-semibold">Reset Search</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isFav = state.favorites.includes(item.code);
+        const baseRate = getBaseRateForCurrency(item.code);
+        const effMarkup = getEffectiveMarkupForActiveSource();
+        const adjustedRate = applyMarkup(baseRate, effMarkup);
+        const lowBand = applyMarkup(baseRate, effMarkup - 2);
+        const highBand = applyMarkup(baseRate, effMarkup + 2);
+
+        const analytics = getCurrencyAnalytics(item.code);
+        const pct = analytics.pctChange7d;
+        const trendText = Math.abs(pct) < 0.05 ? 'Stable' : `${pct > 0 ? '+' : ''}${pct.toFixed(1)}% 7d`;
+        const trendBadgeClass = pct > 0.05
+          ? 'text-amber-600 dark:text-[#FF9F0A] bg-amber-500/10'
+          : pct < -0.05
+            ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+            : 'text-slate-500 dark:text-slate-400 bg-slate-500/10';
+
+        const sparkSVG = buildCardSparklineSVG(analytics.series, pct);
+        const baseLabelPrefix = state.baseSource === 'p2p' ? 'P2P' : 'CBM';
+
+        return `
+          <div onclick="openConverter('${item.code}')" class="bg-white dark:bg-[#1C1C1E] active:bg-slate-50 dark:active:bg-[#2C2C2E] rounded-2xl p-3.5 shadow-2xs border border-black/5 dark:border-white/10 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <!-- Left: Flag, Code, Name & Unit -->
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-2xl shrink-0 select-none">${item.flag}</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-extrabold text-base tracking-tight">${item.code}</span>
+                    ${item.unit > 1 ? `<span class="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 text-[10px] font-bold">×${item.unit}</span>` : ''}
+                    <button onclick="toggleFavorite(event, '${item.code}')" aria-label="Pin ${item.code}" class="p-1 -m-1 text-sm ${isFav ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}">
+                      ${isFav ? '★' : '☆'}
+                    </button>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${item.name}</p>
+                </div>
+              </div>
+
+              <!-- Middle: Mini 7-Day Sparkline -->
+              <div class="hidden xs:flex sm:flex flex-col items-end shrink-0">
+                ${sparkSVG}
+              </div>
+
+              <!-- Right: Adjusted Rate & Original Base Rate -->
+              <div class="text-right shrink-0">
+                <div class="text-base font-extrabold text-slate-900 dark:text-white tabular-nums">
+                  ${formatMMK(adjustedRate)} <span class="text-[11px] font-semibold text-slate-400">K</span>
+                </div>
+                <div class="text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
+                  ${baseLabelPrefix}: ${formatMMK(baseRate)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Row: ±2% Band + 7D Trend Pill -->
+            <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-[10px] tabular-nums">
+              <div class="text-slate-500 dark:text-slate-400">
+                <span>±2% Band: </span>
+                <span class="font-semibold text-slate-700 dark:text-slate-300">${formatMMK(lowBand)} – ${formatMMK(highBand)} K</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="sm:hidden">${sparkSVG}</span>
+                <span class="px-1.5 py-0.5 rounded-md font-bold ${trendBadgeClass}">${trendText}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Live Sync with Central Bank of Myanmar APIs + Binance P2P USDT/MMK Endpoint
+     */
+    async function syncLiveCBM() {
+      const btn = document.getElementById('syncBtn');
+      const icon = document.getElementById('syncIcon');
+      const text = document.getElementById('syncBtnText');
+
+      btn.disabled = true;
+      icon.classList.add('animate-spin');
+      text.textContent = '...';
+
+      const [latestData, currenciesData, p2pData] = await Promise.all([
+        fetchCBMJson('/api/latest'),
+        fetchCBMJson('/api/currencies'),
+        fetchBinanceP2PRates()
+      ]);
+
+      icon.classList.remove('animate-spin');
+      btn.disabled = false;
+      text.textContent = 'Sync';
+
+      let updatedNamesCount = 0;
+      if (currenciesData && currenciesData.currencies && typeof currenciesData.currencies === 'object') {
+        Object.entries(currenciesData.currencies).forEach(([rawCode, rawName]) => {
+          const code = String(rawCode).trim().toUpperCase();
+          if (code && typeof rawName === 'string' && rawName.trim()) {
+            state.currencyNames[code] = rawName.trim();
+            updatedNamesCount++;
+          }
+        });
+        localStorage.setItem(STORAGE_KEY_CURRENCY_NAMES, JSON.stringify(state.currencyNames));
+      }
+
+      if (p2pData) {
+        state.p2pBuy = p2pData.p2pBuy;
+        state.p2pSell = p2pData.p2pSell;
+      }
+
+      if (latestData && latestData.rates && typeof latestData.rates === 'object') {
+        let isoDate;
+        if (latestData.timestamp) {
+          const tsNum = Number(latestData.timestamp);
+          const dateObj = isFinite(tsNum) && tsNum > 0
+            ? new Date(tsNum < 1e12 ? tsNum * 1000 : tsNum)
+            : new Date();
+          isoDate = dateObj.toISOString().slice(0, 10);
+        } else {
+          isoDate = new Date().toISOString().slice(0, 10);
+        }
+
+        const snapshotRates = buildSnapshotRatesFromApiMap(latestData.rates, state.rates);
+        const srcLabel = p2pData ? 'CBM + Binance P2P' : 'CBM /api/latest';
+        upsertHistorySnapshot(isoDate, srcLabel, snapshotRates, state.p2pBuy, state.p2pSell);
+        const extra = p2pData ? ` + P2P (${formatMMK(state.p2pBuy, 0)} K)` : '';
+        showToast(`Synced /api/latest (${isoDate})${extra}.`, 'success');
+      } else if (p2pData) {
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const latest = state.history[state.history.length - 1];
+        const baseMap = latest ? latest.rates : buildSnapshotRatesFromApiMap({}, state.rates);
+        upsertHistorySnapshot(todayIso, 'Binance P2P Live', baseMap, p2pData.p2pBuy, p2pData.p2pSell);
+        showToast(`Synced Binance P2P USDT: Buy ${formatMMK(p2pData.p2pBuy, 0)} / Sell ${formatMMK(p2pData.p2pSell, 0)} K.`, 'success');
+      } else if (updatedNamesCount > 0) {
+        syncCurrentRatesFromLatestHistory();
+        renderCurrencyList();
+        showToast(`Synced ${updatedNamesCount} names from /api/currencies.`, 'info');
+      } else {
+        showToast('Live APIs blocked by browser CORS. Tap Edit (✎) to log CBM or Binance P2P rates.', 'info');
+      }
+    }
+
+    /**
+     * Fetch a specific date via /api/history/dd-mm-yyyy (from Override modal date input)
+     */
+    async function fetchCBMHistoryForSelectedDate() {
+      const isoDate = document.getElementById('overrideDateInput').value;
+      const ddMmYyyy = isoToDdMmYyyy(isoDate);
+      if (!ddMmYyyy) {
+        showToast('Please pick a valid date first.', 'info');
+        return;
+      }
+
+      const btn = document.getElementById('fetchHistoryDateBtn');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Fetching...';
+
+      const data = await fetchCBMJson(`/api/history/${ddMmYyyy}`);
+
+      btn.disabled = false;
+      btn.textContent = origText;
+
+      if (!data || !data.rates || typeof data.rates !== 'object') {
+        showToast(`No CBM rate data returned for ${ddMmYyyy}.`, 'info');
+        return;
+      }
+
+      const snapshotRates = buildSnapshotRatesFromApiMap(data.rates, state.rates);
+      upsertHistorySnapshot(isoDate, `CBM ${ddMmYyyy}`, snapshotRates);
+      populateOverrideFields();
+      showToast(`Loaded /api/history/${ddMmYyyy} into snapshot & history.`, 'success');
+    }
+
+    /**
+     * Backfill past 7 days via /api/history/dd-mm-yyyy from the History modal
+     */
+    async function backfillLast7DaysFromCBM() {
+      const btn = document.getElementById('backfill7dBtn');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Loading 7D...';
+
+      const latestEntry = state.history[state.history.length - 1];
+      const anchorDate = latestEntry && /^\d{4}-\d{2}-\d{2}$/.test(latestEntry.date)
+        ? new Date(latestEntry.date + 'T00:00:00')
+        : new Date();
+
+      let fetchedCount = 0;
+
+      for (let offset = 6; offset >= 1; offset--) {
+        const d = new Date(anchorDate);
+        d.setDate(d.getDate() - offset);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const isoDate = `${yyyy}-${mm}-${dd}`;
+        const ddMmYyyy = `${dd}-${mm}-${yyyy}`;
+
+        const data = await fetchCBMJson(`/api/history/${ddMmYyyy}`, 4000);
+        if (data && data.rates && typeof data.rates === 'object') {
+          const snapshotRates = buildSnapshotRatesFromApiMap(data.rates, state.rates);
+          upsertHistorySnapshot(isoDate, `CBM ${ddMmYyyy}`, snapshotRates);
+          fetchedCount++;
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = origText;
+      renderHistoryList();
+
+      if (fetchedCount > 0) {
+        showToast(`Backfilled ${fetchedCount} historical day(s) from /api/history/dd-mm-yyyy.`, 'success');
+      } else {
+        showToast('Could not reach /api/history/dd-mm-yyyy from this browser.', 'info');
+      }
+    }
+
+    /**
+     * Insert or update a date snapshot in local history
+     */
+    function upsertHistorySnapshot(isoDate, sourceLabel, snapshotRates, p2pBuy = state.p2pBuy, p2pSell = state.p2pSell) {
+      const existingIdx = state.history.findIndex(h => h.date === isoDate);
+      const record = {
+        date: isoDate,
+        source: sourceLabel,
+        p2pBuy: Number(Number(p2pBuy).toFixed(2)),
+        p2pSell: Number(Number(p2pSell).toFixed(2)),
+        rates: snapshotRates
+      };
+      if (existingIdx > -1) {
+        state.history[existingIdx] = record;
+      } else {
+        state.history.push(record);
+      }
+      saveHistoryToStorage();
+      syncCurrentRatesFromLatestHistory();
+      updateSDRDisplay();
+      renderCurrencyList();
+    }
+
+    function showToast(msg, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+
+      banner.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300', 'bg-blue-500/15', 'text-blue-700', 'dark:text-blue-300');
+      if (type === 'success') {
+        banner.classList.add('bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+      } else {
+        banner.classList.add('bg-blue-500/15', 'text-blue-700', 'dark:text-blue-300');
+      }
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(hideToast, 4500);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    /**
+     * Bottom Sheet: Currency Converter & Forecast Modal
+     */
+    function openConverter(code) {
+      state.selectedCurrencyCode = code;
+      const item = state.rates.find(r => r.code === code) || state.rates[0];
+
+      document.getElementById('modalFlag').textContent = item.flag;
+      document.getElementById('modalCode').textContent = item.code;
+      document.getElementById('modalName').textContent = item.name;
+      document.getElementById('modalUnitBadge').textContent = `Per ${item.unit} ${item.code}`;
+      document.getElementById('foreignInputLabel').textContent = `Amount in ${item.code}`;
+
+      document.getElementById('foreignInput').value = item.unit;
+      updateConverterModalDisplay(true);
+
+      const backdrop = document.getElementById('converterBackdrop');
+      const sheet = document.getElementById('converterSheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeConverter() {
+      const backdrop = document.getElementById('converterBackdrop');
+      const sheet = document.getElementById('converterSheet');
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function openOverrideFromSheet() {
+      const code = state.selectedCurrencyCode;
+      closeConverter();
+      setTimeout(() => openOverrideModal(code), 220);
+    }
+
+    function setQuickForeignAmount(amt) {
+      document.getElementById('foreignInput').value = amt;
+      convertFromForeign();
+    }
+
+    function convertFromForeign() {
+      updateConverterModalDisplay(true);
+    }
+
+    function convertFromMMK() {
+      updateConverterModalDisplay(false);
+    }
+
+    function updateConverterModalDisplay(fromForeign = true) {
+      const item = state.rates.find(r => r.code === state.selectedCurrencyCode) || state.rates[0];
+      const baseRate = getBaseRateForCurrency(item.code);
+      const effMarkup = getEffectiveMarkupForActiveSource();
+      const adjustedRate = applyMarkup(baseRate, effMarkup);
+      const lowRate = applyMarkup(baseRate, effMarkup - 2);
+      const highRate = applyMarkup(baseRate, effMarkup + 2);
+
+      const unitBase = baseRate / item.unit;
+      const unitAdjusted = adjustedRate / item.unit;
+      const unitLow = lowRate / item.unit;
+      const unitHigh = highRate / item.unit;
+
+      const foreignEl = document.getElementById('foreignInput');
+      const mmkEl = document.getElementById('mmkInput');
+
+      let foreignAmt = parseFloat(foreignEl.value) || 0;
+      let mmkAmt = parseFloat(mmkEl.value) || 0;
+
+      if (fromForeign) {
+        mmkAmt = foreignAmt * unitAdjusted;
+        mmkEl.value = mmkAmt ? mmkAmt.toFixed(2) : '';
+      } else {
+        foreignAmt = unitAdjusted > 0 ? mmkAmt / unitAdjusted : 0;
+        foreignEl.value = foreignAmt ? Number(foreignAmt.toFixed(4)) : '';
+      }
+
+      const sourceDisplayName = state.baseSource === 'market'
+        ? 'CBM Market'
+        : state.baseSource === 'reference'
+          ? 'CBM Ref'
+          : `Binance P2P (${state.p2pSide.toUpperCase()})`;
+
+      document.getElementById('mmkInputLabel').textContent = `MMK (+${effMarkup.toFixed(1)}% ${sourceDisplayName})`;
+      document.getElementById('modalSourceLabel').textContent = sourceDisplayName;
+      document.getElementById('modalOrigRate').textContent = `${formatMMK(baseRate)} MMK`;
+      document.getElementById('modalOrigTotal').textContent = `${formatMMK(foreignAmt * unitBase)} MMK`;
+      document.getElementById('modalBandRange').textContent = `${formatMMK(lowRate)} – ${formatMMK(highRate)}`;
+      document.getElementById('modalTotalBandRange').textContent = `${formatMMK(foreignAmt * unitLow, 0)} – ${formatMMK(foreignAmt * unitHigh, 0)} MMK`;
+
+      const analytics = getCurrencyAnalytics(item.code);
+      document.getElementById('chartMarkupPct').textContent = effMarkup.toFixed(1);
+      document.getElementById('modalSmaRate').textContent = `${formatMMK(analytics.sma5)} MMK`;
+      document.getElementById('projLowVal').textContent = `${formatMMK(analytics.projLow, 0)} K`;
+      document.getElementById('projMidVal').textContent = `${formatMMK(analytics.projMid, 0)} K`;
+      document.getElementById('projHighVal').textContent = `${formatMMK(analytics.projHigh, 0)} K`;
+
+      const pct = analytics.pctChange7d;
+      const pill = document.getElementById('forecastTrendPill');
+      pill.textContent = Math.abs(pct) < 0.05 ? 'Stable 7d' : `${pct > 0 ? '+' : ''}${pct.toFixed(2)}% 7d`;
+
+      renderDetailForecastSVG(analytics);
+    }
+
+    function copyConvertedMMK() {
+      const val = document.getElementById('mmkInput').value;
+      const item = state.rates.find(r => r.code === state.selectedCurrencyCode);
+      const foreignVal = document.getElementById('foreignInput').value;
+      const analytics = getCurrencyAnalytics(item.code);
+      const effMarkup = getEffectiveMarkupForActiveSource();
+      const srcTag = state.baseSource === 'p2p' ? `Binance P2P ${state.p2pSide.toUpperCase()}` : `CBM ${state.baseSource}`;
+      const summary = `${foreignVal} ${item.code} = ${formatMMK(val)} MMK (+${effMarkup.toFixed(1)}% ${srcTag}) | 7D Proj: ${formatMMK(analytics.projLow, 0)}–${formatMMK(analytics.projHigh, 0)} K`;
+
+      copyTextSafe(summary, `Copied: ${summary}`);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      const fallback = document.getElementById('clipboardFallback');
+      fallback.value = text;
+      fallback.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Unable to copy automatically.', 'info');
+      }
+    }
+
+    /**
+     * Manual Rate Entry / Override Modal Controls
+     */
+    function openOverrideModal(defaultCode = 'USD') {
+      const select = document.getElementById('overrideCurrencySelect');
+      select.innerHTML = state.rates.map(r =>
+        `<option value="${r.code}" ${r.code === defaultCode ? 'selected' : ''}>${r.flag} ${r.code} — ${r.name}</option>`
+      ).join('');
+
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      document.getElementById('overrideDateInput').value = `${yyyy}-${mm}-${dd}`;
+      updateOverrideDatePreview();
+
+      populateOverrideFields();
+
+      const backdrop = document.getElementById('overrideBackdrop');
+      const sheet = document.getElementById('overrideSheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function updateOverrideDatePreview() {
+      const iso = document.getElementById('overrideDateInput').value;
+      const ddMmYyyy = isoToDdMmYyyy(iso);
+      document.getElementById('overrideDdMmYyyyPreview').textContent = ddMmYyyy
+        ? `/api/history/${ddMmYyyy}`
+        : 'API: DD-MM-YYYY';
+    }
+
+    function closeOverrideModal() {
+      const backdrop = document.getElementById('overrideBackdrop');
+      const sheet = document.getElementById('overrideSheet');
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function populateOverrideFields() {
+      const code = document.getElementById('overrideCurrencySelect').value;
+      const isoDate = document.getElementById('overrideDateInput').value;
+      const histForDate = state.history.find(h => h.date === isoDate);
+      const item = state.rates.find(r => r.code === code) || state.rates[0];
+
+      const dateEntry = histForDate && histForDate.rates && histForDate.rates[code];
+      document.getElementById('overrideMarketInput').value = dateEntry ? dateEntry.market : item.market;
+      document.getElementById('overrideRefInput').value = dateEntry ? dateEntry.reference : item.reference;
+      document.getElementById('overrideP2pBuyInput').value = (histForDate && histForDate.p2pBuy) ? histForDate.p2pBuy : state.p2pBuy;
+      document.getElementById('overrideP2pSellInput').value = (histForDate && histForDate.p2pSell) ? histForDate.p2pSell : state.p2pSell;
+
+      const scaleWrapper = document.getElementById('scaleCrossRatesWrapper');
+      if (code === 'USD') {
+        scaleWrapper.classList.remove('hidden');
+      } else {
+        scaleWrapper.classList.add('hidden');
+      }
+    }
+
+    function saveManualOverride() {
+      const code = document.getElementById('overrideCurrencySelect').value;
+      const dateStr = document.getElementById('overrideDateInput').value;
+      const newMarket = parseFloat(document.getElementById('overrideMarketInput').value);
+      const newRef = parseFloat(document.getElementById('overrideRefInput').value);
+      const newP2pBuy = parseFloat(document.getElementById('overrideP2pBuyInput').value);
+      const newP2pSell = parseFloat(document.getElementById('overrideP2pSellInput').value);
+      const scaleCross = code === 'USD' && document.getElementById('scaleCrossRatesCheckbox').checked;
+
+      if (!dateStr || isNaN(newMarket) || newMarket <= 0 || isNaN(newRef) || newRef <= 0) {
+        showToast('Please enter valid positive numbers for CBM rates.', 'info');
+        return;
+      }
+
+      const validP2pBuy = (!isNaN(newP2pBuy) && newP2pBuy > 0) ? newP2pBuy : state.p2pBuy;
+      const validP2pSell = (!isNaN(newP2pSell) && newP2pSell > 0) ? newP2pSell : state.p2pSell;
+
+      const currentItem = state.rates.find(r => r.code === code);
+      const mktRatio = currentItem.market > 0 ? newMarket / currentItem.market : 1;
+      const refRatio = currentItem.reference > 0 ? newRef / currentItem.reference : 1;
+
+      const snapshotRates = {};
+      state.rates.forEach(item => {
+        if (item.code === code) {
+          snapshotRates[item.code] = {
+            market: Number(newMarket.toFixed(2)),
+            reference: Number(newRef.toFixed(2))
+          };
+        } else if (scaleCross) {
+          snapshotRates[item.code] = {
+            market: Number((item.market * mktRatio).toFixed(2)),
+            reference: Number((item.reference * refRatio).toFixed(2))
+          };
+        } else {
+          snapshotRates[item.code] = {
+            market: item.market,
+            reference: item.reference
+          };
+        }
+      });
+
+      upsertHistorySnapshot(dateStr, `Manual (${code} + P2P)`, snapshotRates, validP2pBuy, validP2pSell);
+      closeOverrideModal();
+      showToast(`Saved ${code} & Binance P2P (${formatMMK(validP2pBuy, 0)}/${formatMMK(validP2pSell, 0)} K) for ${dateStr}.`, 'success');
+    }
+
+    /**
+     * History Log Viewer & Export Controls
+     */
+    function openHistoryModal() {
+      renderHistoryList();
+      const backdrop = document.getElementById('historyBackdrop');
+      const sheet = document.getElementById('historySheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeHistoryModal() {
+      const backdrop = document.getElementById('historyBackdrop');
+      const sheet = document.getElementById('historySheet');
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('historyListContainer');
+      const sorted = [...state.history].reverse();
+
+      container.innerHTML = sorted.map(entry => {
+        const usd = entry.rates.USD || { market: 3660, reference: 2100 };
+        const p2pBuy = entry.p2pBuy || state.p2pBuy;
+        const p2pSell = entry.p2pSell || state.p2pSell;
+
+        const usdBase = getBaseRateForCurrency('USD', entry.rates, p2pBuy, p2pSell);
+        const usdAdj = applyMarkup(usdBase, getEffectiveMarkupForActiveSource());
+        const ddMmYyyy = isoToDdMmYyyy(entry.date);
+
+        return `
+          <div class="bg-[#F2F2F7] dark:bg-[#2C2C2E] rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-slate-800 dark:text-white">${entry.date}</span>
+                ${ddMmYyyy ? `<span class="text-[10px] font-semibold text-slate-400">(${ddMmYyyy})</span>` : ''}
+                <span class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-600 dark:text-[#0A84FF] text-[10px] font-semibold">${entry.source}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+                Active USD: <strong>${formatMMK(usdBase, 0)}</strong> → <span class="text-blue-600 dark:text-[#0A84FF] font-bold">${formatMMK(usdAdj, 0)} K</span>
+                • <span class="text-amber-600 dark:text-[#FF9F0A] font-semibold">P2P: ${formatMMK(p2pBuy, 0)}/${formatMMK(p2pSell, 0)}</span>
+              </div>
+            </div>
+            ${state.history.length > 1 ? `
+              <button onclick="deleteHistoryEntry('${entry.date}')" aria-label="Delete ${entry.date}" class="p-2 rounded-xl text-slate-400 hover:text-red-500 transition">
+                🗑
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteHistoryEntry(dateStr) {
+      if (state.history.length <= 1) return;
+      state.history = state.history.filter(h => h.date !== dateStr);
+      saveHistoryToStorage();
+      syncCurrentRatesFromLatestHistory();
+      updateSDRDisplay();
+      renderCurrencyList();
+      renderHistoryList();
+      showToast(`Removed entry for ${dateStr}.`, 'info');
+    }
+
+    function resetHistoryToSeed() {
+      state.history = createSeedHistory();
+      saveHistoryToStorage();
+      syncCurrentRatesFromLatestHistory();
+      updateSDRDisplay();
+      renderCurrencyList();
+      renderHistoryList();
+      showToast('Reset history to default CBM 7-day snapshot.', 'info');
+    }
+
+    function exportHistoryCSV() {
+      const rows = [['Date_ISO', 'Date_DD_MM_YYYY', 'Source', 'USD_Market', 'USD_Ref', 'USD_Plus40Pct', 'Binance_P2P_Buy', 'Binance_P2P_Sell', 'THB_Market', 'SGD_Market', 'CNY_Market', 'EUR_Market']];
+      state.history.forEach(h => {
+        const u = h.rates.USD || {};
+        const t = h.rates.THB || {};
+        const s = h.rates.SGD || {};
+        const c = h.rates.CNY || {};
+        const e = h.rates.EUR || {};
+        rows.push([
+          h.date,
+          isoToDdMmYyyy(h.date),
+          `"${h.source}"`,
+          u.market || '',
+          u.reference || '',
+          u.market ? (u.market * 1.4).toFixed(2) : '',
+          h.p2pBuy || '',
+          h.p2pSell || '',
+          t.market || '',
+          s.market || '',
+          c.market || '',
+          e.market || ''
+        ]);
+      });
+      const csvString = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CBM_FX_History_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded CSV rate history.', 'success');
+    }
+
+    function copyHistoryJSON() {
+      const jsonStr = JSON.stringify(state.history, null, 2);
+      copyTextSafe(jsonStr, 'Copied full rate history JSON to clipboard.');
+    }
+
+    /**
+     * iOS Safari Install Guide Modal Controls
+     */
+    function openInstallModal() {
+      const backdrop = document.getElementById('installBackdrop');
+      const sheet = document.getElementById('installSheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeInstallModal() {
+      const backdrop = document.getElementById('installBackdrop');
+      const sheet = document.getElementById('installSheet');
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initHistoryAndRates();
+      updateMarkupUI();
+      updateSDRDisplay();
+      renderCurrencyList();
+    });
+  </script>
+</body>
+</html>
